@@ -1,0 +1,51 @@
+/* MangaStore — recibo.css: recibo imprimible (recibo.php). En pantalla es un ticket blanco sobre la tienda;
+   al imprimir solo sale el ticket, en papel de 80 mm (o carta si se elige en el selector). */
+.recibo-acciones { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 26px auto 16px; flex-wrap: wrap; }
+.recibo-tamano { color: var(--texto-2); font-size: 13px; }
+.recibo-tamano select { background: var(--grafito); color: var(--texto); border: 1px solid var(--linea); border-radius: 6px; padding: 4px 6px; }
+
+.recibo { position: relative; width: 340px; margin: 0 auto 40px; padding: 22px 20px 16px; background: #fffdf8; color: #1a1a1a;
+          font: 13px/1.45 var(--mono); border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.recibo::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;     /* borde de ticket cortado */
+                 background: radial-gradient(circle at 6px 0, transparent 6px, #fffdf8 6.5px) 0 0 / 12px 8px repeat-x; }
+.recibo-cabeza { display: flex; align-items: center; gap: 10px; justify-content: center; padding-bottom: 10px; border-bottom: 1px dashed #999; }
+.recibo-cabeza img { width: 46px; height: 46px; }
+.recibo-cabeza b { display: block; font: 700 20px var(--sans); letter-spacing: .5px; color: #111; }
+.recibo-cabeza b span { color: #a8322d; }
+.recibo-cabeza small { display: block; font-size: 10.5px; color: #666; }
+.recibo h1 { font: 700 14px var(--mono); text-align: center; text-transform: uppercase; letter-spacing: 2px; margin: 12px 0 8px; }
+.recibo-datos { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 8px 0; }
+.recibo-datos dt { color: #666; }
+.recibo-datos dd { margin: 0; text-align: right; }
+.recibo-datos dd small { display: block; font-size: 11px; color: #666; }
+.recibo-datos.saldo { border-top: 1px dashed #999; padding-top: 8px; }
+.recibo-lineas { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.recibo-lineas th, .recibo-lineas td { padding: 4px 2px; text-align: left; vertical-align: top; }
+.recibo-lineas thead th { border-top: 1px dashed #999; border-bottom: 1px dashed #999; font-size: 11px; text-transform: uppercase; color: #444; }
+.recibo-lineas td small { display: block; font-size: 10.5px; color: #777; }
+.recibo-lineas tfoot th { border-top: 1px solid #333; font-size: 14px; padding-top: 6px; }
+.recibo-lineas .num { text-align: right; white-space: nowrap; }
+.recibo-demo { margin: 10px 0 0; padding: 6px; border: 1px dashed #a8322d; color: #a8322d; text-align: center; font-weight: 700; }
+.recibo-pie { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #999; font-size: 10.5px; color: #666; text-align: center; }
+.recibo-pie p { margin: 2px 0; }
+
+/* Sello de venta reembolsada: rotado sobre los renglones y con el motivo abajo */
+.recibo.reembolsada .recibo-lineas, .recibo.reembolsada .recibo-datos.saldo { opacity: .55; }
+.recibo-sello { position: relative; margin-top: 10px; padding: 8px; border: 2px solid #b3261e; color: #b3261e; text-align: center; }
+.recibo-sello p { margin: 4px 0 0; font-size: 12px; }
+.recibo-sello .sello { display: inline-block; padding: 2px 12px; border: 3px double #b3261e; font: 700 18px var(--sans); letter-spacing: 3px; transform: rotate(-4deg); }
+.recibo.reembolsada::before { content: 'REEMBOLSADA'; position: absolute; top: 210px; left: 50%; transform: translateX(-50%) rotate(-18deg);
+                              padding: 4px 14px; border: 4px double rgba(179,38,30,.75); color: rgba(179,38,30,.75);
+                              font: 700 30px var(--sans); letter-spacing: 4px; pointer-events: none; }
+
+/* Impresión: solo el ticket, sin la barra de la tienda ni los botones */
+@page { size: 80mm auto; margin: 4mm; }
+@page carta { size: letter; margin: 18mm; }
+@media print {
+  body { background: #fff !important; }
+  .barra, .pie, footer.pie-pagina, .no-imprimir, #avisos { display: none !important; }
+  main.contenedor { width: auto; margin: 0; padding: 0; }
+  .recibo { width: 72mm; margin: 0; padding: 0; box-shadow: none; border-radius: 0; font-size: 11px; }
+  .recibo::after { display: none; }
+  body.papel-carta .recibo { page: carta; width: 120mm; margin: 0 auto; font-size: 12px; }
+}

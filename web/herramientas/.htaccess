@@ -1,0 +1,2 @@
+# Archivos que PHP incluye desde el disco: no se sirven por HTTP.
+Require all denied

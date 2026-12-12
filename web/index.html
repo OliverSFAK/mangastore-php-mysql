@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MangaStore — Tienda de manga digital</title>
+  <link rel="stylesheet" href="assets/css/mangastore.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><img src="assets/mascota/chibi.svg" alt=""><span>MANGA<b>STORE</b></span></a>
+      <nav class="nav" aria-label="Principal">
+        <a class="activo" href="index.html">Tienda</a>
+        <a href="#" data-pendiente="biblioteca">Biblioteca</a>
+        <a href="#" data-pendiente="favoritos">Favoritos</a>
+      </nav>
+      <div class="derecha">
+        <span class="saldo oculto" id="saldo" title="Tu saldo"><i class="tk"></i><span>0</span></span>
+        <button class="icono-btn" id="btnCarrito" aria-label="Carrito de compras" data-pendiente="carrito">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6.2"/></svg>
+          <span class="cuenta oculto" id="carritoCuenta">0</span>
+        </button>
+        <a class="btn btn-principal" id="btnAcceder" href="#" data-pendiente="acceso">Acceder</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Destacado: solo se ve cuando no hay búsqueda -->
+    <section class="destacado" id="destacado" aria-label="Destacados"></section>
+
+    <!-- Buscador por facetas -->
+    <section class="buscador" aria-label="Buscar en el catálogo">
+      <div class="buscador-fila">
+        <div class="campo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="Busca por título, autor o género…" aria-label="Buscar">
+          <div class="sugerencias oculto" id="sugerencias"></div>
+        </div>
+        <div class="menu"><button class="btn btn-borde" data-menu="tipo" aria-expanded="false">Tipo ▾</button><div class="menu-panel oculto" id="menu-tipo"></div></div>
+        <div class="menu"><button class="btn btn-borde" data-menu="estado" aria-expanded="false">Estado ▾</button><div class="menu-panel oculto" id="menu-estado"></div></div>
+        <div class="menu"><button class="btn btn-borde" data-menu="orden" aria-expanded="false">Orden ▾</button><div class="menu-panel oculto" id="menu-orden"></div></div>
+      </div>
+      <div class="rapidos" id="rapidos"></div>
+      <div class="facetas">
+        <details class="faceta" id="faceta-g">
+          <summary>Géneros <span class="contador" id="cont-g"></span></summary>
+          <div class="faceta-cuerpo"><input type="search" placeholder="Filtrar géneros…" data-faceta="g" aria-label="Filtrar géneros"><div class="faceta-lista" id="lista-g"></div></div>
+        </details>
+        <details class="faceta" id="faceta-a">
+          <summary>Autores <span class="contador" id="cont-a"></span></summary>
+          <div class="faceta-cuerpo"><input type="search" placeholder="Filtrar autores…" data-faceta="a" aria-label="Filtrar autores"><div class="faceta-lista" id="lista-a"></div></div>
+        </details>
+      </div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <div id="portada-inicio"></div>
+
+    <section class="seccion" id="resultados">
+      <div class="seccion-cabeza"><h2 class="titulo-seccion" id="resultados-titulo">Todo el catálogo</h2><small id="resultados-cuenta"></small></div>
+      <div class="rejilla" id="rejilla"></div>
+      <div class="vacio oculto" id="vacio"><img src="assets/mascota/chibi_nada.svg" alt=""><b>Nada por aquí</b>Ninguna obra cumple todos los filtros. Quita alguno o cambia un − por un +.</div>
+      <div class="centro"><button class="btn btn-borde oculto" id="verMas">Ver más</button></div>
+    </section>
+
+    <footer class="pie-pagina">
+      <span>MangaStore · Proyecto de Laboratorio de Bases de Datos · FIE, UMSNH</span>
+      <span>Oliver Antonio Pineda Robles · 2337469E</span>
+    </footer>
+  </main>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/buscador.js"></script>
+  <script src="assets/js/inicio.js"></script>
+</body>
+</html>

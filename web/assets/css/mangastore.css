@@ -1,0 +1,190 @@
+/* =====================================================================
+   MangaStore — hoja de estilos (sistema de diseño)
+   Paleta: negro, grises, guinda y rojos. Tipografía: Lucida (del sistema,
+   funciona sin internet en XAMPP). Estilo: tienda oscura tipo Epic Games
+   con rejilla de portadas como los sitios de lectura de manga.
+   ===================================================================== */
+:root {
+  --negro: #0a0a0c;        /* fondo de página */
+  --carbon: #131316;       /* paneles */
+  --grafito: #1b1b20;      /* tarjetas, campos */
+  --grafito-2: #25252b;    /* hover */
+  --linea: #2e2e36;
+  --texto: #f3f0ee;
+  --texto-2: #a8a2a0;
+  --texto-3: #6f6a69;
+  --guinda: #6d1526;
+  --guinda-2: #8a1b30;
+  --ladrillo: #a8322d;     /* botón principal */
+  --ladrillo-2: #c4423a;
+  --rojo: #e2685c;         /* precios, acentos sobre negro */
+  --incluir: #2f9e62;
+  --excluir: #c4423a;
+  --radio: 10px;
+  --mono: "Lucida Console", "Lucida Sans Typewriter", Consolas, monospace;
+  --sans: "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--negro); color: var(--texto); font: 15px/1.5 var(--sans); }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+img { display: block; max-width: 100%; }
+.contenedor { width: min(1280px, 100% - 32px); margin-inline: auto; }
+.oculto { display: none !important; }
+:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
+
+/* ---------- Encabezado ---------- */
+.barra { position: sticky; top: 0; z-index: 40; background: rgba(10, 10, 12, .94); border-bottom: 1px solid var(--linea); backdrop-filter: blur(8px); }
+.barra .contenedor { display: flex; align-items: center; gap: 28px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 18px var(--mono); letter-spacing: .14em; }
+.logo img { width: 38px; height: 38px; border-radius: 50%; background: var(--texto); object-fit: cover; object-position: 50% 30%; border: 2px solid var(--guinda-2); }
+.logo b { color: var(--rojo); font-weight: normal; }
+.nav { display: flex; gap: 22px; font: 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
+.nav a { padding: 22px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--texto); }
+.nav a.activo { color: var(--texto); border-color: var(--ladrillo-2); }
+.barra .derecha { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.saldo { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--linea); border-radius: 999px; font: 13px var(--mono); }
+.tk { display: inline-block; width: 9px; height: 9px; border: 2px solid var(--rojo); transform: rotate(45deg); margin: 0 3px 1px; flex: none; }
+.icono-btn { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linea); display: grid; place-items: center; }
+.icono-btn:hover { background: var(--grafito-2); }
+.icono-btn .cuenta { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ladrillo); font: 11px/18px var(--mono); text-align: center; }
+
+/* ---------- Botones y etiquetas ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font: 13px var(--mono); letter-spacing: .05em; text-transform: uppercase; border: 1px solid transparent; white-space: nowrap; }
+.btn-principal { background: var(--ladrillo); color: #fff; }
+.btn-principal:hover { background: var(--ladrillo-2); }
+.btn-borde { border-color: var(--linea); color: var(--texto); background: var(--grafito); }
+.btn-borde:hover, .btn-borde[aria-expanded="true"] { border-color: var(--texto-3); background: var(--grafito-2); }
+.etiqueta { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--grafito-2); color: var(--texto-2); font-size: 11.5px; white-space: nowrap; }
+.tipo { font: 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; color: #fff; background: var(--c, var(--guinda-2)); }
+.tipo-manga { --c: #8a1b30; } .tipo-manhwa { --c: #3d6ea8; } .tipo-novela-ligera { --c: #7a5aa8; }
+.tipo-one-shot { --c: #a8762a; } .tipo-novela { --c: #2f8f83; }
+.titulo-seccion { font: 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; display: flex; align-items: center; gap: 12px; }
+.titulo-seccion::before { content: ""; width: 4px; height: 18px; background: var(--ladrillo-2); border-radius: 2px; }
+
+/* ---------- Destacado (tipo Epic) ---------- */
+.destacado { display: grid; grid-template-columns: 1fr 300px; gap: 16px; margin: 24px 0 8px; }
+.destacado-principal { position: relative; overflow: hidden; border-radius: 14px; min-height: 400px; background: var(--carbon); display: flex; align-items: flex-end; }
+.destacado-fondo { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(34px) brightness(.5) saturate(1.2); }
+.destacado-principal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,12,.92) 0%, rgba(40,8,16,.72) 46%, rgba(109,21,38,.18) 100%); }
+.destacado-contenido { position: relative; z-index: 1; display: flex; gap: 28px; align-items: flex-end; padding: 32px; width: 100%; }
+.destacado-portada { width: 220px; aspect-ratio: 2/3; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.7); flex: none; background: var(--grafito); }
+.destacado-portada > img { width: 100%; height: 100%; object-fit: cover; }
+.destacado-texto { min-width: 0; }
+.sobretitulo { font: 11.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--rojo); }
+.destacado h1 { font: 34px/1.15 var(--mono); margin: 8px 0 10px; letter-spacing: .01em; }
+.meta { color: var(--texto-2); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.meta b { color: var(--texto); font-weight: normal; }
+.sinopsis { color: #d8d3d0; max-width: 62ch; margin: 12px 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.acciones { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.destacado-lista { display: flex; flex-direction: column; gap: 6px; }
+.destacado-lista button { display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 10px; text-align: left; flex: 1; min-height: 0; }
+.destacado-lista button:hover { background: var(--grafito); }
+.destacado-lista button.activo { background: linear-gradient(90deg, var(--guinda), var(--grafito) 85%); }
+.destacado-lista .mini { width: 46px; aspect-ratio: 2/3; border-radius: 5px; overflow: hidden; flex: none; background: var(--grafito); }
+.destacado-lista .mini > img { width: 100%; height: 100%; object-fit: cover; }
+.destacado-lista .mini .sin-portada span { display: none; }
+.destacado-lista button > span:last-child { font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Buscador por facetas ---------- */
+.buscador { background: var(--carbon); border: 1px solid var(--linea); border-radius: 14px; padding: 16px; margin: 20px 0; }
+.buscador-fila { display: flex; gap: 10px; flex-wrap: wrap; position: relative; }
+.campo { flex: 1 1 320px; position: relative; }
+.campo input { width: 100%; height: 44px; padding: 0 14px 0 42px; border-radius: 8px; border: 1px solid var(--linea); background: var(--negro); }
+.campo input::placeholder { color: var(--texto-3); }
+.campo input:focus { border-color: var(--ladrillo-2); outline: none; }
+.campo svg { position: absolute; left: 13px; top: 13px; color: var(--texto-3); }
+.sugerencias { position: absolute; z-index: 30; top: 50px; left: 0; right: 0; background: var(--grafito); border: 1px solid var(--linea); border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.6); max-height: 380px; overflow: auto; padding: 6px; }
+.sugerencias h4 { margin: 8px 10px 4px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); }
+.opcion { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border-radius: 6px; }
+.opcion:hover { background: var(--grafito-2); }
+.opcion .nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opcion .nombre mark { background: none; color: var(--rojo); }
+.opcion small { color: var(--texto-3); }
+.mas, .menos { width: 26px; height: 26px; border-radius: 6px; font: 16px/1 var(--mono); color: #fff; flex: none; opacity: .88; }
+.mas { background: var(--incluir); } .menos { background: var(--excluir); }
+.mas:hover, .menos:hover { opacity: 1; transform: scale(1.08); }
+.mas.puesto, .menos.puesto { outline: 2px solid #fff; opacity: 1; }
+.menu { position: relative; }
+.menu-panel { position: absolute; z-index: 30; top: 50px; right: 0; min-width: 210px; background: var(--grafito); border: 1px solid var(--linea); border-radius: 10px; padding: 6px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.menu-panel label { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.menu-panel label:hover { background: var(--grafito-2); }
+.menu-panel input { accent-color: var(--ladrillo-2); }
+.punto { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--texto-3)); }
+.rapidos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.rapido { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--linea); color: var(--texto-2); font-size: 13px; }
+.rapido:hover { color: var(--texto); border-color: var(--texto-3); }
+.rapido.activo { background: var(--guinda); border-color: var(--guinda-2); color: #fff; }
+.facetas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; align-items: start; }
+.faceta { border: 1px solid var(--linea); border-radius: 10px; background: var(--negro); }
+.faceta summary { list-style: none; cursor: pointer; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font: 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.faceta summary::-webkit-details-marker { display: none; }
+.faceta summary::after { content: "▾"; margin-left: auto; color: var(--texto-3); }
+.faceta[open] summary::after { content: "▴"; }
+.contador { color: var(--texto-3); } .contador.con { color: var(--rojo); }
+.faceta-cuerpo { padding: 0 10px 10px; }
+.faceta-cuerpo input { width: 100%; height: 34px; padding: 0 10px; margin-bottom: 8px; border-radius: 6px; border: 1px solid var(--linea); background: var(--grafito); font-size: 13.5px; }
+.faceta-lista { max-height: 196px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 8px; }
+.faceta-lista .opcion { padding: 3px 4px 3px 8px; font-size: 13.5px; }
+.faceta-lista .mas, .faceta-lista .menos { width: 22px; height: 22px; font-size: 14px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; border-radius: 999px; font-size: 13px; background: var(--grafito-2); border: 1px solid var(--linea); }
+.chip.inc { border-color: var(--incluir); background: rgba(47,158,98,.14); }
+.chip.exc { border-color: var(--excluir); background: rgba(196,66,58,.16); }
+.chip.exc .valor { text-decoration: line-through; text-decoration-color: rgba(255,255,255,.5); }
+.chip .clave { color: var(--texto-2); }
+.chip button { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.1); line-height: 1; }
+.chip button:hover { background: var(--excluir); }
+.limpiar { color: var(--texto-2); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.limpiar:hover { color: var(--texto); }
+
+/* ---------- Tarjetas y rejilla ---------- */
+.seccion { margin: 30px 0; }
+.seccion-cabeza { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+.seccion-cabeza small { color: var(--texto-2); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 22px 16px; }
+.fila { display: grid; grid-auto-flow: column; grid-auto-columns: 176px; gap: 16px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
+.tarjeta { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tarjeta .portada { position: relative; aspect-ratio: 2/3; border-radius: var(--radio); overflow: hidden; background: var(--grafito); border: 1px solid var(--linea); transition: transform .18s, border-color .18s, box-shadow .18s; }
+.tarjeta:hover .portada { transform: translateY(-4px); border-color: var(--guinda-2); box-shadow: 0 14px 30px rgba(109,21,38,.45); }
+.tarjeta .portada img { width: 100%; height: 100%; object-fit: cover; }
+/* Recuadro cuando la obra no tiene portada o la imagen no carga */
+.sin-portada { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: repeating-linear-gradient(135deg, var(--grafito) 0 12px, var(--carbon) 12px 24px); color: var(--texto-3); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.sin-portada img { width: 46%; max-width: 110px; aspect-ratio: 1; background: var(--texto); border-radius: 50%; padding: 6%; opacity: .85; }
+.tarjeta .portada .sin-portada img { width: 46%; height: auto; object-fit: contain; }
+.tarjeta .tipo { position: absolute; top: 8px; left: 8px; }
+.tarjeta .rank { position: absolute; bottom: 0; left: 0; font: 38px/1 var(--mono); padding: 18px 10px 6px; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; }
+.tarjeta h3 { margin: 0; font: 14px/1.3 var(--sans); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tarjeta .autores { color: var(--texto-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tarjeta .etiquetas { height: 21px; overflow: hidden; }
+.tarjeta .pie { display: flex; justify-content: space-between; align-items: center; font: 12.5px var(--mono); color: var(--texto-2); margin-top: auto; }
+.precio { color: var(--rojo); display: inline-flex; align-items: center; }
+.vacio { text-align: center; padding: 50px 16px; color: var(--texto-2); }
+.vacio img { width: 150px; margin: 0 auto 14px; background: var(--texto); border-radius: 50%; padding: 14px; }
+.vacio b { display: block; font: 16px var(--mono); color: var(--texto); margin-bottom: 4px; }
+.centro { display: flex; justify-content: center; margin-top: 26px; }
+.pie-pagina { border-top: 1px solid var(--linea); margin-top: 50px; padding: 22px 0 36px; color: var(--texto-3); font-size: 12.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .destacado { grid-template-columns: 1fr; }
+  .destacado-lista { flex-direction: row; overflow-x: auto; }
+  .destacado-lista button { flex: 0 0 200px; }
+  .destacado-contenido { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .destacado-portada { width: 130px; }
+  .destacado h1 { font-size: 24px; }
+  .facetas { grid-template-columns: 1fr; }
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* (CC7) Ventas reembolsadas: sello rojo, renglón tachado y nota con el motivo (Mi cuenta y panel) */
+.sello-reembolso { display: inline-block; padding: 0 7px; border: 2px solid #e2685c; border-radius: 4px; color: #ff9d92;
+                   font: 700 11px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; transform: rotate(-3deg); white-space: nowrap; }
+tr.reembolsada > td { color: var(--texto-3); }
+tr.reembolsada > td.tachar, tr.reembolsada .tachar { text-decoration: line-through; }
+.nota-reembolso { margin-top: 6px; font-size: 12.5px; color: var(--texto-2); }

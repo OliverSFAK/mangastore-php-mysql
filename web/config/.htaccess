@@ -1,0 +1,2 @@
+# Las credenciales nunca se sirven por HTTP (PHP las incluye desde el disco).
+Require all denied
