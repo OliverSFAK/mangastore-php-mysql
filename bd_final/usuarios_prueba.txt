@@ -1,0 +1,5 @@
+Cuentas de prueba (solo desarrollo local)
+EMAIL|CONTRASEÑA|ROL
+admin@mangastore.test|Admin2026!|Administrador
+cliente1@mangastore.test|Cliente2026!|Cliente
+cliente2@mangastore.test|Cliente2026!|Cliente

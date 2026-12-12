@@ -1,0 +1,23 @@
+﻿# Almacen pesado, respaldos y versiones anteriores
+almacen_mangas/
+_to_delete/
+bd_v2/
+testeo/
+*.zip
+*.cbz
+
+# Notas internas, prompts y volcados sueltos de la raiz
+/*.txt
+Apoyo_proyecto_BD.md
+bd_final/PROMPT_CLAUDE_CODE.txt
+entregas/avance/GUIA*
+entregas/final/GUIA*
+entregas/final/HOJA*
+
+# Temporales
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+entregas/final/MangaStore_proyecto/

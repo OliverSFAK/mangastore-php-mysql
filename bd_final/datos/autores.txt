@@ -1,0 +1,180 @@
+ID_AUTOR|NOMBRE
+101|774
+127|A-10
+211|Abe, Tsukasa
+218|Abe, Yutaka
+367|Aida, Iro
+390|Aigamo, Hiroyuki
+473|Aiya, Kyu
+587|Akamatsu, Ken
+620|Akasaka, Aka
+647|Akatsuki, Akira
+883|Akizuki, Ryou
+912|Akutami, Gege
+1066|Amano, Akira
+1287|Aneko, Yusagi
+1576|Aoyama, Goushou
+1664|Arakawa, Hiromu
+2003|Asamiya, Kia
+2073|Ashihara, Daisuke
+2263|Ayamura, Kirihito
+2313|Ayatsuji, Yukito
+2377|Azuma, Mayumi
+2862|Boichi
+3083|CLAMP
+3393|Chiba, Tetsuya
+3750|Code:000
+3846|Cygames
+4134|Demizu, Posuka
+4678|Endou, Tatsuya
+4813|Esuno, Sakae
+5024|Fuji, Ryousuke
+5090|Fujikawa, Yuka
+5104|Fujimaki, Tadatoshi
+5145|Fujimoto, Tatsuki
+5256|Fujita, Naoki
+5401|Fukuda, Shinichi
+5558|Furuya, Daisuke
+5572|Fuse
+5851|Gatou, Shouji
+6149|Gondaira, Hitsuji
+6247|Gotouge, Koyoharu
+6784|Hamaji, Aki
+6806|Hamazaki, Tatsuya
+7206|Haruba, Negi
+7354|Hasegawa, Miyabi
+7504|Hatsuki, Kyou
+7619|Hayashida, Q
+8091|Hinata, Shou
+8512|Hokazono, Takeru
+8698|Horikoshi, Kouhei
+9090|Hyuuga, Natsu
+9199|Ichikawa, Haruko
+9424|Ikada, Kai
+9490|Ikemoto, Mikio
+9682|Inagaki, Riichiro
+9821|Inoue, Takehiko
+9972|Iruma, Hitoma
+10004|Isayama, Hajime
+10022|Ishibumi, Ichiei
+10054|Ishiguro, Masakazu
+10219|Itagaki, Keisuke
+10221|Itagaki, Paru
+10443|Iwasaki, Yuuji
+10544|Izumi, Tomoki
+11017|Jo, Yongseok
+11074|Joumyaku
+11356|Kagami, Takaya
+11416|Kagyuu, Kumo
+11505|Kajiwara, Ikki
+11551|Kakizaki, Masasumi
+11864|Kaneshiro, Muneyuki
+11948|Kannatsuki, Noboru
+11974|Kano, Yasuhiro
+12271|Kataoka, Jinsei
+12281|Katarina
+12336|Katou, Kazue
+12476|Kawahara, Reki
+12526|Kawakami, Taiki
+12540|Kawamoto, Homura
+13627|Kishimoto, Masashi
+13638|Kishiro, Yukito
+13795|Kiyohara, Hiro
+13936|Kobayashi, Daiki
+14338|Kondou, Kazuma
+14566|Kotoyama
+14614|Koumoto, Hajime
+14749|Kubo, Tite
+14818|Kui, Ryouko
+15315|Kurumada, Masami
+16371|Maki, Keigo
+16607|Maru, Denjirou
+16661|Maruyama, Kugane
+16738|Mashima, Hiro
+16890|Matsui, Yuusei
+17466|Miki, Bukimi
+17873|Mishima, Hiroji
+18053|Miura, Kentarou
+18054|Miura, Kouji
+18067|Miura, Tsuina
+18128|Miyajima, Reiji
+18152|Miyama, Fugin
+19049|Moriya, Shiro
+19386|Murata, Yusuke
+19542|NISIO, ISIN
+19615|Nagabe
+19623|Nagai, Go
+19802|Nahuse
+19936|Nakamura, Hikaru
+20054|Nakashima, Kazuki
+20079|Nakatani, Nio
+20407|Naomura, Tooru
+20942|Nihei, Tsutomu
+21087|Nishi, Osamu
+21160|Nishimura, Kinu
+21430|Nomura, Yuusuke
+21649|ONE
+21661|Oba, Takahiro
+21674|Obata, Takeshi
+21718|Oda, Eiichiro
+21735|Oda, Tomohito
+21874|Oh! Great
+21901|Ohba, Tsugumi
+21939|Ohtaka, Shinobu
+22050|Okamoto, Lynn
+22365|Ononaka, Akihiro
+22486|Ookubo, Atsushi
+22538|Oono, Kousuke
+22839|Otomo, Katsuhiro
+23791|Rifujin na Magonote
+24255|Sadamoto, Yoshiyuki
+24861|Sakurai, Norio
+24905|Sakuratani, Shuu
+25233|Sasaki, Nao
+25292|Sasuga, Yu
+25380|Satou, Kenetsu
+25418|Satou, Shouji
+25442|Satou, Yuuki
+26288|Shimabukuro, Mitsutoshi
+26501|Shindou, Masaoki
+26551|Shino, Touko
+26573|Shinohara, Kenta
+26702|Shirahama, Kamome
+26706|Shirai, Kaiu
+26851|Shirow, Masamune
+27316|Soramichi, Megumu
+27476|Studio Gaga
+27721|Sukeno, Yoshiaki
+27984|Suzuki, Nakaba
+28026|Suzuki, Yuuto
+28177|Tabata, Yuuki
+28219|Tachibana, Kenichi
+28381|Taizan 5
+28521|Takahashi, Rumiko
+28560|Takahiro
+28572|Takaki, Tsuyoshi
+28900|Takemura, Youhei
+29231|Tanaka, Strike
+29406|Tashiro, Tetsuya
+29427|Tateo, Retsu
+29433|Tatsu, Yukinobu
+29695|Tezuka, Osamu
+29792|Togashi, Yoshihiro
+30147|Toriyama, Akira
+30314|Toyotarou
+30322|Tozuka, Yoshifumi
+30569|Tsukumizu
+30581|Tsukushi, Akihito
+30685|Tsutsui, Taishi
+31256|Urana, Kei
+31346|Usazaki, Shiro
+32055|Yabuki, Kentarou
+32102|Yagi, Norihiro
+32216|Yamada, Kanehito
+32328|Yamaguchi, Mikoto
+32355|Yamaji, Hidenori
+32453|Yamamoto, Yamato
+33016|Yoda, Mizuki
+33049|Yoko, Taro
+33104|Yokoyari, Mengo
+33446|Yoshino, Hiroyuki

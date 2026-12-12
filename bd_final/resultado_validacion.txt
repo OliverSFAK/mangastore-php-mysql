@@ -1,0 +1,75 @@
++--------------------+-------+
+| tabla              | filas |
++--------------------+-------+
+| rol                |     2 |
+| usuario            |     3 |
+| genero             |    21 |
+| autor              |   179 |
+| manga              |   148 |
+| manga_autor        |   196 |
+| manga_genero       |   389 |
+| tomo               |   475 |
+| pagina             | 92204 |
+| codigo_token       |    50 |
+| ajuste_saldo       |     0 |
+| carrito            |     0 |
+| venta              |     0 |
+| detalle_venta      |     0 |
+| biblioteca_usuario |     0 |
++--------------------+-------+
++------------------------------------------------+---+
+| problema                                       | n |
++------------------------------------------------+---+
+| mangas sin tomos                               | 0 |
+| mangas sin autor                               | 0 |
+| volumenes distinto a tomos reales              | 0 |
+| tomos con total_paginas distinto a sus paginas | 0 |
+| autores sin obras                              | 0 |
+| precios fuera de 1/2/5                         | 0 |
+| codigos no activos al inicio                   | 0 |
++------------------------------------------------+---+
++---------------------------------+---+
+| info                            | n |
++---------------------------------+---+
+| mangas sin genero (informativo) | 1 |
++---------------------------------+---+
++--------------+--------------------+
+| ROUTINE_TYPE | ROUTINE_NAME       |
++--------------+--------------------+
+| FUNCTION     | fn_puede_descargar |
+| PROCEDURE    | sp_ajustar_saldo   |
+| PROCEDURE    | sp_canjear_codigo  |
+| PROCEDURE    | sp_comprar_carrito |
++--------------+--------------------+
++----------------------------+
+| TRIGGER_NAME               |
++----------------------------+
+| trg_carrito_antes_insertar |
++----------------------------+
++------------+
+| TABLE_NAME |
++------------+
+| v_catalogo |
+| v_cuentas  |
++------------+
++----------+-------------------------+--------------------+-----------+---------------+-------------------------------+----------------------------------------------------------+
+| id_manga | titulo                  | precio_base_tokens | volumenes | total_paginas | autores                       | generos                                                  |
++----------+-------------------------+--------------------+-----------+---------------+-------------------------------+----------------------------------------------------------+
+|        2 | Berserk                 |                  1 |         3 |           678 | Miura, Kentarou, Studio Gaga  | Acción, Aventura, Drama, Fantasía, Galardonado, Terror   |
+|       11 | Naruto                  |                  1 |         5 |           913 | Kishimoto, Masashi            | Acción, Aventura, Fantasía                               |
+|       12 | Bleach                  |                  1 |         5 |           949 | Kubo, Tite                    | Acción, Aventura, Galardonado, Sobrenatural              |
+|       16 | Love Hina               |                  2 |         1 |           394 | Akamatsu, Ken                 | Comedia, Ecchi, Galardonado, Romance                     |
+|       21 | Death Note              |                  5 |         2 |           791 | Obata, Takeshi, Ohba, Tsugumi | Sobrenatural, Suspenso                                   |
+|       25 | Fullmetal Alchemist     |                  2 |         3 |           786 | Arakawa, Hiromu               | Acción, Aventura, Drama, Fantasía, Galardonado           |
+|       26 | Hunter x Hunter         |                  1 |         3 |           572 | Togashi, Yoshihiro            | Acción, Aventura, Fantasía                               |
+|       47 | Katekyou Hitman Reborn! |                  5 |         5 |           949 | Amano, Akira                  | Acción, Comedia                                          |
+|       51 | Slam Dunk               |                  2 |         3 |           794 | Inoue, Takehiko               | Deportes, Galardonado                                    |
+|      114 | Erementar Gerad         |                  1 |         3 |           574 | Azuma, Mayumi                 | Acción, Aventura, Fantasía, Romance                      |
++----------+-------------------------+--------------------+-----------+---------------+-------------------------------+----------------------------------------------------------+
++------------+---------------+--------------------------+---------------+--------------+---------------------+---------+-----------------+-------------------+---------------------+
+| id_usuario | nombre        | email                    | rol           | saldo_tokens | fecha_registro      | compras | tokens_gastados | codigos_canjeados | obras_en_biblioteca |
++------------+---------------+--------------------------+---------------+--------------+---------------------+---------+-----------------+-------------------+---------------------+
+|          1 | Administrador | admin@mangastore.test    | Administrador |            0 | 2026-11-06 00:36:36 |       0 |               0 |                 0 |                   0 |
+|          2 | Cliente Uno   | cliente1@mangastore.test | Cliente       |            0 | 2026-11-06 00:36:36 |       0 |               0 |                 0 |                   0 |
+|          3 | Cliente Dos   | cliente2@mangastore.test | Cliente       |            0 | 2026-11-06 00:36:36 |       0 |               0 |                 0 |                   0 |
++------------+---------------+--------------------------+---------------+--------------+---------------------+---------+-----------------+-------------------+---------------------+

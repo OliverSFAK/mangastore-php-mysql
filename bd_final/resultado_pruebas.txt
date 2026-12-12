@@ -1,0 +1,253 @@
+--------------
+SELECT codigo INTO @cod FROM codigo_token WHERE valor_tokens = 10 AND estado = 'Activo' LIMIT 1
+--------------
+
+Query OK, 1 row affected (0.000 sec)
+
+--------------
+CALL sp_canjear_codigo(2, @cod, @valor)
+--------------
+
+Query OK, 3 rows affected (0.002 sec)
+
+--------------
+SELECT @cod AS codigo, @valor AS tokens_sumados, saldo_tokens FROM usuario WHERE id_usuario = 2
+--------------
+
++-------------------+----------------+--------------+
+| codigo            | tokens_sumados | saldo_tokens |
++-------------------+----------------+--------------+
+| MS-VRXY-BWDL-AAVF |             10 |           10 |
++-------------------+----------------+--------------+
+1 row in set (0.000 sec)
+
+ERROR 1644 (45000) at line 14: El código ya fue canjeado
+ERROR 1644 (45000) at line 17: El código no existe
+--------------
+CALL sp_canjear_codigo(2, @cod, @valor)
+--------------
+
+--------------
+CALL sp_canjear_codigo(2, 'MS-NO-EXISTE', @valor)
+--------------
+
+--------------
+SELECT id_manga INTO @m1 FROM manga WHERE precio_base_tokens = 1 ORDER BY id_manga LIMIT 1
+--------------
+
+Query OK, 1 row affected (0.000 sec)
+
+--------------
+SELECT id_manga INTO @m2 FROM manga WHERE precio_base_tokens = 2 ORDER BY id_manga LIMIT 1
+--------------
+
+Query OK, 1 row affected (0.000 sec)
+
+--------------
+INSERT INTO carrito (id_usuario, id_manga) VALUES (2, @m1), (2, @m2)
+--------------
+
+Query OK, 2 rows affected (0.002 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+--------------
+CALL sp_comprar_carrito(2, @venta)
+--------------
+
+Query OK, 10 rows affected (0.002 sec)
+
+--------------
+SELECT @venta AS id_venta
+--------------
+
++----------+
+| id_venta |
++----------+
+|        1 |
++----------+
+1 row in set (0.000 sec)
+
+--------------
+SELECT * FROM venta WHERE id_venta = @venta
+--------------
+
++----------+------------+--------------+---------------------+
+| id_venta | id_usuario | total_tokens | fecha_venta         |
++----------+------------+--------------+---------------------+
+|        1 |          2 |            3 | 2026-11-06 00:36:28 |
++----------+------------+--------------+---------------------+
+1 row in set (0.000 sec)
+
+--------------
+SELECT * FROM detalle_venta WHERE id_venta = @venta
+--------------
+
++------------+----------+----------+---------------+
+| id_detalle | id_venta | id_manga | precio_tokens |
++------------+----------+----------+---------------+
+|          1 |        1 |        2 |             1 |
+|          2 |        1 |       16 |             2 |
++------------+----------+----------+---------------+
+2 rows in set (0.000 sec)
+
+--------------
+SELECT * FROM biblioteca_usuario WHERE id_usuario = 2
+--------------
+
++------------+----------+----------+---------------------+
+| id_usuario | id_manga | id_venta | fecha_adquisicion   |
++------------+----------+----------+---------------------+
+|          2 |        2 |        1 | 2026-11-06 00:36:28 |
+|          2 |       16 |        1 | 2026-11-06 00:36:28 |
++------------+----------+----------+---------------------+
+2 rows in set (0.000 sec)
+
+--------------
+SELECT saldo_tokens AS saldo_despues_de_comprar FROM usuario WHERE id_usuario = 2
+--------------
+
++--------------------------+
+| saldo_despues_de_comprar |
++--------------------------+
+|                        7 |
++--------------------------+
+1 row in set (0.000 sec)
+
+--------------
+SELECT COUNT(*) AS carrito_vacio FROM carrito WHERE id_usuario = 2
+--------------
+
++---------------+
+| carrito_vacio |
++---------------+
+|             0 |
++---------------+
+1 row in set (0.002 sec)
+
+ERROR 1644 (45000) at line 32: El usuario ya posee esta obra
+ERROR 1644 (45000) at line 35: El carrito está vacío
+--------------
+INSERT INTO carrito (id_usuario, id_manga) VALUES (2, @m1)
+--------------
+
+--------------
+CALL sp_comprar_carrito(2, @venta2)
+--------------
+
+--------------
+INSERT INTO carrito (id_usuario, id_manga) VALUES (3, @m1)
+--------------
+
+Query OK, 1 row affected (0.001 sec)
+
+ERROR 1644 (45000) at line 39: Saldo insuficiente
+--------------
+CALL sp_comprar_carrito(3, @venta3)
+--------------
+
+--------------
+SELECT saldo_tokens AS saldo_cliente2_sin_cambio FROM usuario WHERE id_usuario = 3
+--------------
+
++---------------------------+
+| saldo_cliente2_sin_cambio |
++---------------------------+
+|                         0 |
++---------------------------+
+1 row in set (0.000 sec)
+
+--------------
+SELECT fn_puede_descargar(2, @m1) AS cliente1_obra_comprada, fn_puede_descargar(3, @m1) AS cliente2_misma_obra
+--------------
+
++------------------------+---------------------+
+| cliente1_obra_comprada | cliente2_misma_obra |
++------------------------+---------------------+
+|                      1 |                   0 |
++------------------------+---------------------+
+1 row in set (0.001 sec)
+
+--------------
+CALL sp_ajustar_saldo(1, 3, 5, 'Bonificación de prueba')
+--------------
+
+Query OK, 4 rows affected (0.002 sec)
+
+--------------
+SELECT * FROM ajuste_saldo
+--------------
+
++-----------+------------+----------+----------+-------------------------+---------------------+
+| id_ajuste | id_usuario | id_admin | cantidad | motivo                  | fecha               |
++-----------+------------+----------+----------+-------------------------+---------------------+
+|         1 |          3 |        1 |        5 | Bonificación de prueba  | 2026-11-06 00:36:28 |
++-----------+------------+----------+----------+-------------------------+---------------------+
+1 row in set (0.000 sec)
+
+ERROR 1644 (45000) at line 48: Solo un administrador puede ajustar saldos
+ERROR 1644 (45000) at line 51: El saldo no puede quedar negativo
+--------------
+CALL sp_ajustar_saldo(2, 3, 5, 'Un cliente no puede hacer esto')
+--------------
+
+--------------
+CALL sp_ajustar_saldo(1, 3, -100, 'Resta excesiva')
+--------------
+
+--------------
+UPDATE manga SET activo = 0 WHERE id_manga = @m2
+--------------
+
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+ERROR 1644 (45000) at line 55: La obra está desactivada y no se vende
+--------------
+INSERT INTO carrito (id_usuario, id_manga) VALUES (3, @m2)
+--------------
+
+--------------
+SELECT fn_puede_descargar(2, @m2) AS sigue_descargable
+--------------
+
++-------------------+
+| sigue_descargable |
++-------------------+
+|                 1 |
++-------------------+
+1 row in set (0.000 sec)
+
+ERROR 4025 (23000) at line 59: CONSTRAINT `chk_usuario_saldo` failed for `mangastore`.`usuario`
+ERROR 4025 (23000) at line 60: CONSTRAINT `chk_manga_puntaje` failed for `mangastore`.`manga`
+ERROR 4025 (23000) at line 61: CONSTRAINT `chk_codigo_valor` failed for `mangastore`.`codigo_token`
+ERROR 4025 (23000) at line 62: CONSTRAINT `chk_codigo_canje` failed for `mangastore`.`codigo_token`
+--------------
+UPDATE usuario SET saldo_tokens = -1 WHERE id_usuario = 3
+--------------
+
+--------------
+UPDATE manga SET puntaje = 11 WHERE id_manga = @m1
+--------------
+
+--------------
+INSERT INTO codigo_token (codigo, valor_tokens) VALUES ('MS-VALOR-RARO', 3)
+--------------
+
+--------------
+UPDATE codigo_token SET estado = 'Canjeado' WHERE estado = 'Activo' LIMIT 1
+--------------
+
+--------------
+SELECT * FROM v_cuentas
+--------------
+
++------------+---------------+--------------------------+---------------+--------------+---------------------+---------+-----------------+-------------------+---------------------+
+| id_usuario | nombre        | email                    | rol           | saldo_tokens | fecha_registro      | compras | tokens_gastados | codigos_canjeados | obras_en_biblioteca |
++------------+---------------+--------------------------+---------------+--------------+---------------------+---------+-----------------+-------------------+---------------------+
+|          1 | Administrador | admin@mangastore.test    | Administrador |            0 | 2026-11-06 00:36:14 |       0 |               0 |                 0 |                   0 |
+|          2 | Cliente Uno   | cliente1@mangastore.test | Cliente       |            7 | 2026-11-06 00:36:14 |       1 |               3 |                 1 |                   2 |
+|          3 | Cliente Dos   | cliente2@mangastore.test | Cliente       |            5 | 2026-11-06 00:36:14 |       0 |               0 |                 0 |                   0 |
++------------+---------------+--------------------------+---------------+--------------+---------------------+---------+-----------------+-------------------+---------------------+
+3 rows in set (0.000 sec)
+
+Bye

@@ -1,0 +1,22 @@
+ID_GENERO|NOMBRE
+1|Acción
+2|Aventura
+3|Boys Love
+4|Ciencia Ficción
+5|Comedia
+6|Deportes
+7|Drama
+8|Ecchi
+9|Erótico
+10|Fantasía
+11|Galardonado
+12|Gastronomía
+13|Girls Love
+14|Hentai
+15|Misterio
+16|Recuentos de la vida
+17|Romance
+18|Sobrenatural
+19|Suspenso
+20|Terror
+21|Vanguardia
